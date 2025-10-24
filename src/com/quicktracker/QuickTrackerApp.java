@@ -7,7 +7,10 @@ Class: Quick Tracker App
  Controls the main menu and connects user actions
  to the ItemCatalog methods.
  */
+
+
 public class QuickTrackerApp {
+
     private final ItemCatalog catalog = new ItemCatalog();
     private final Scanner scanner = new Scanner(System.in);
 
@@ -19,17 +22,12 @@ public class QuickTrackerApp {
             int choice = InputValidator.getInt(scanner, "Enter option: ");
 
             switch (choice) {
-                case 1 -> {
-                    System.out.print("Enter file path: ");
-                    String path = scanner.nextLine();
-                    boolean loaded = catalog.loadFromFile(path);
-                    System.out.println(loaded ? "Items loaded successfully." : "Failed to load file.");
-                }
-                case 2 -> addItemMenu();
-                case 3 -> catalog.displayAll();
-                case 4 -> updateItemMenu();
-                case 5 -> removeItemMenu();
-                case 6 -> System.out.println("Total value: $" + catalog.calculateTotalValue());
+                case 1 -> catalog.loadFromFile("items.txt");
+                case 2 -> addItem();
+                case 3 -> System.out.println(catalog.getAllItems());
+                case 4 -> updateItem();
+                case 5 -> removeItem();
+                case 6 -> System.out.println("Total Inventory Value: $" + catalog.calculateTotalValue());
                 case 0 -> {
                     System.out.println("Exiting Quick Tracker. Goodbye!");
                     running = false;
@@ -51,28 +49,33 @@ public class QuickTrackerApp {
         System.out.println("==============================");
     }
 
-    private void addItemMenu() {
-        int id = InputValidator.getInt(scanner, "Enter item ID: ");
-        String name = InputValidator.getString(scanner, "Enter item name: ");
-        int qty = InputValidator.getInt(scanner, "Enter quantity: ");
+    private void addItem() {
+        System.out.print("Enter name: ");
+        String name = scanner.nextLine();
+        System.out.print("Enter category: ");
+        String category = scanner.nextLine();
+        System.out.print("Enter supplier: ");
+        String supplier = scanner.nextLine();
+        int quantity = InputValidator.getInt(scanner, "Enter quantity: ");
         double price = InputValidator.getDouble(scanner, "Enter price: ");
-        String category = InputValidator.getString(scanner, "Enter category: ");
-        String supplier = InputValidator.getString(scanner, "Enter supplier: ");
 
-        boolean added = catalog.addItem(new Item(id, name, qty, price, category, supplier));
-        System.out.println(added ? "Item added successfully." : "Item already exists.");
+        catalog.addItem(name, category, supplier, quantity, price);
     }
 
-    private void updateItemMenu() {
-        int id = InputValidator.getInt(scanner, "Enter item ID to update: ");
-        double newPrice = InputValidator.getDouble(scanner, "Enter new price: ");
-        boolean updated = catalog.updateItem(id, newPrice);
-        System.out.println(updated ? "Item updated." : "Item not found.");
+    private void updateItem() {
+        int id = InputValidator.getInt(scanner, "Enter ID to update: ");
+        System.out.print("Enter new name: ");
+        String newName = scanner.nextLine();
+        catalog.updateItemName(id, newName);
     }
 
-    private void removeItemMenu() {
-        int id = InputValidator.getInt(scanner, "Enter item ID to remove: ");
-        boolean removed = catalog.removeItem(id);
-        System.out.println(removed ? "Item removed." : "Item not found.");
+    private void removeItem() {
+        int id = InputValidator.getInt(scanner, "Enter ID to remove: ");
+        catalog.removeItem(id);
+    }
+
+    public static void main(String[] args) {
+        QuickTrackerApp app = new QuickTrackerApp();
+        app.run();
     }
 }

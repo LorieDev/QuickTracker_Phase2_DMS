@@ -1,20 +1,20 @@
-1, Laptop, 10, 799.99, Electronics, TechSource
-2, Mouse, 25, 19.99, Electronics, TechWorld
-3, Keyboard, 15, 49.99, Electronics, SmartSupply
-4, Monitor, 8, 149.99, Electronics, DisplayZone
-5, Desk Chair, 12, 129.99, Furniture, OfficePro
-6, Coffee Table, 6, 89.99, Furniture, HomeEssence
-7, Headphones, 20, 59.99, Electronics, SoundMax
-8, USB Cable, 50, 9.99, Accessories, CableWorld
-9, Flash Drive, 30, 14.99, Accessories, DataStore
-10, Office Lamp, 10, 39.99, Lighting, LightHub
-11, Webcam, 14, 79.99, Electronics, CamCenter
-12, Notebook, 40, 3.49, Stationery, WriteRight
-13, Printer, 5, 199.99, Electronics, PrintZone
-14, Whiteboard, 7, 59.99, Office, BrightBoard
-15, Calculator, 25, 15.99, Office, MathMate
-16, External Hard Drive, 9, 99.99, Storage, DataVault
-17, HDMI Cable, 30, 12.99, Accessories, ConnectIT
-18, Smartphone, 6, 699.99, Electronics, MobileCity
-19, Tablet, 8, 399.99, Electronics, SmartZone
-20, Backpack, 18, 49.99, Accessories, CarryPro
+Laptop,Electronics,TechSource,10,799.99,High-performance business laptop
+Mouse,Electronics,TechWorld,25,19.99,Wireless optical mouse
+Keyboard,Electronics,SmartSupply,15,49.99,Mechanical backlit keyboard
+Monitor,Electronics,DisplayZone,8,149.99,Full HD monitor
+Desk Chair,Furniture,OfficePro,12,129.99,Ergonomic office chair
+Coffee Table,Furniture,HomeEssence,6,89.99,Modern wooden table
+Headphones,Electronics,SoundMax,20,59.99,Noise-canceling headset
+USB Cable,Accessories,CableWorld,50,9.99,Durable USB-C cable
+Flash Drive,Accessories,DataStore,30,14.99,64GB USB 3.0 flash drive
+Office Lamp,Lighting,LightHub,10,39.99,LED adjustable lamp
+Webcam,Electronics,CamCenter,14,79.99,1080p HD webcam
+Notebook,Stationery,WriteRight,40,3.49,College ruled notebook
+Printer,Electronics,PrintZone,5,199.99,Wireless color printer
+Whiteboard,Office,BrightBoard,7,59.99,Magnetic dry erase board
+Calculator,Office,MathMate,25,15.99,Scientific calculator
+External Hard Drive,Storage,DataVault,9,99.99,1TB portable drive
+HDMI Cable,Accessories,ConnectIT,30,12.99,High-speed HDMI cable
+Smartphone,Electronics,MobileCity,6,699.99,5G smartphone
+Tablet,Electronics,SmartZone,8,399.99,10-inch Android tablet
+Backpack,Accessories,CarryPro,18,49.99,Water-resistant laptop backpack

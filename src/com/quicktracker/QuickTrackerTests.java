@@ -1,11 +1,12 @@
 package com.quicktracker;
 
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-/*
-Class: Quick Tracker Tests
-Unit tests for QuickTracker's core features.
+/**
+ * Unit tests for QuickTracker Project.
+ * Tests CRUD and total value calculation.
  */
 public class QuickTrackerTests {
 
@@ -18,36 +19,28 @@ public class QuickTrackerTests {
 
     @Test
     void testAddItem() {
-        Item item = new Item(1, "Phone", 10, 499.99, "Electronics", "TechWorld");
-        assertTrue(catalog.addItem(item), "Item should be added successfully");
-        assertFalse(catalog.addItem(item), "Duplicate item should not be added");
+        catalog.addItem("Laptop", "Electronics", "Dell", 5, 1200.0);
+        assertTrue(catalog.getAllItems().contains("Laptop"));
     }
 
     @Test
     void testRemoveItem() {
-        Item item = new Item(2, "Laptop", 5, 899.99, "Electronics", "TechWorld");
-        catalog.addItem(item);
-        assertTrue(catalog.removeItem(2), "Item should be removed");
-        assertFalse(catalog.removeItem(2), "Cannot remove item twice");
+        catalog.addItem("Phone", "Electronics", "Apple", 3, 999.0);
+        catalog.removeItem(1);
+        assertFalse(catalog.getAllItems().contains("Phone"));
     }
 
     @Test
     void testUpdateItem() {
-        Item item = new Item(3, "Tablet", 8, 299.99, "Electronics", "TechWorld");
-        catalog.addItem(item);
-        assertTrue(catalog.updateItem(3, 349.99), "Price should be updated");
-        assertFalse(catalog.updateItem(9, 100.00), "Updating non-existent item should fail");
+        catalog.addItem("Tablet", "Electronics", "Samsung", 2, 500.0);
+        catalog.updateItemName(1, "Smart Tablet");
+        assertTrue(catalog.getAllItems().contains("Smart Tablet"));
     }
 
     @Test
-    void testCalculateTotalValue() {
-        catalog.addItem(new Item(4, "Monitor", 2, 150.0, "Office", "ScreenCo"));
-        catalog.addItem(new Item(5, "Keyboard", 5, 30.0, "Office", "KeyCo"));
-        assertEquals(2 * 150.0 + 5 * 30.0, catalog.calculateTotalValue(), 0.01, "Total value should be correct");
-    }
-
-    @Test
-    void testLoadFromFile_Invalid() {
-        assertFalse(catalog.loadFromFile("wrongfile.txt"), "Invalid file should return false");
+    void testTotalValue() {
+        catalog.addItem("TV", "Electronics", "LG", 2, 1000.0);
+        catalog.addItem("Microwave", "Appliances", "Samsung", 1, 300.0);
+        assertEquals(2300.0, catalog.calculateTotalValue(), 0.01);
     }
 }

@@ -1,12 +1,11 @@
 package com.quicktracker;
 
-import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /*
-Class: Input Validator
+Class: InputValidator
 Provides safe input methods to prevent crashes.
- */
+*/
 public class InputValidator {
 
     public static int getInt(Scanner scanner, String prompt) {
@@ -15,7 +14,7 @@ public class InputValidator {
             try {
                 return Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
-                System.out.println("Invalid integer. Try again.");
+                System.out.println("❌ Invalid number. Try again.");
             }
         }
     }
@@ -26,7 +25,7 @@ public class InputValidator {
             try {
                 return Double.parseDouble(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
-                System.out.println("Invalid number. Try again.");
+                System.out.println("❌ Invalid number. Try again.");
             }
         }
     }
